@@ -1,0 +1,12 @@
+(library
+ (name ocaml_serde_ctypes)
+ (public_name ocaml-serde-ctypes)
+ (optional)
+ (libraries ocaml-serde ctypes ctypes.foreign)
+ (foreign_stubs
+  (language c)
+  (names ocaml_serde_ctypes_stubs)
+  (flags
+   (:standard -std=c11)))
+ (instrumentation
+  (backend bisect_ppx_ng)))

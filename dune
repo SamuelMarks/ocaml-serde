@@ -1,0 +1,18 @@
+(env
+ (_
+  (flags
+   (:standard
+    -w
+    +A
+    -warn-error
+    +A
+    -strict-sequence
+    -strict-formats
+    -short-paths
+    -bin-annot))
+  (ocamlc_flags
+   (:standard -g))
+  (ocamlopt_flags
+   (:standard -g -O2))
+  (odoc
+   (warnings fatal))))

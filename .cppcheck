@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<project version="1">
+  <paths>
+    <dir name="include"/>
+    <dir name="src/c"/>
+  </paths>
+  <includedir>
+    <dir name="include"/>
+    <dir name="src/c"/>
+  </includedir>
+</project>

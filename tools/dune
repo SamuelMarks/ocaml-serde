@@ -1,0 +1,29 @@
+(library
+ (name ocaml_serde_tools)
+ (modules check_doc_coverage check_coverage check_no_unsafe update_shields)
+ (instrumentation
+  (backend bisect_ppx_ng)))
+
+(rule
+ (target check_doc_coverage.exe)
+ (deps cli/check_doc_coverage_cli.exe)
+ (action
+  (copy %{deps} %{target})))
+
+(rule
+ (target check_coverage.exe)
+ (deps cli/check_coverage_cli.exe)
+ (action
+  (copy %{deps} %{target})))
+
+(rule
+ (target check_no_unsafe.exe)
+ (deps cli/check_no_unsafe_cli.exe)
+ (action
+  (copy %{deps} %{target})))
+
+(rule
+ (target update_shields.exe)
+ (deps cli/update_shields_cli.exe)
+ (action
+  (copy %{deps} %{target})))

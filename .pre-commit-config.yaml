@@ -1,0 +1,50 @@
+# Offline local pre-commit quality gates for ocaml-serde (ISO C89 + OCaml 5.5+).
+# Executes 100% locally with zero remote repository network fetches.
+
+default_stages: [pre-commit]
+fail_fast: false
+
+repos:
+  - repo: local
+    hooks:
+      - id: forbid-git-push
+        name: Forbid remote repository upload commands
+        entry: ./scripts/check-git-policy.sh
+        language: system
+        pass_filenames: false
+        always_run: true
+
+      - id: c-fmt-and-cppcheck
+        name: Check ISO C89 clang-format and cppcheck
+        entry: sh -c 'clang-format --dry-run --Werror include/*.h src/c/*.c && (if ls tests/c/*.c >/dev/null 2>&1; then clang-format --dry-run --Werror tests/c/*.c; fi) && cppcheck --std=c89 --enable=warning,performance,portability --error-exitcode=1 --inline-suppr -q -I include -I src/c src/c'
+        language: system
+        pass_filenames: false
+        always_run: true
+
+      - id: check-cdd-bindings-drift
+        name: Verify zero cdd-c FFI binding drift
+        entry: ./scripts/generate_bindings.sh --check
+        language: system
+        pass_filenames: false
+        always_run: true
+
+      - id: c-build-test-asan-cov-doc
+        name: Build and verify ISO C89 tests, ASan/UBSan, and 100% C coverage/docs
+        entry: make build-c test-c asan coverage-c
+        language: system
+        pass_filenames: false
+        always_run: true
+
+      - id: ocaml-fmt-lint-doc-unsafe
+        name: Build OCaml 5.5 SDK and enforce formatting, 100% docs, and safe subset
+        entry: make build fmt-check doc doc-check lint
+        language: system
+        pass_filenames: false
+        always_run: true
+
+      - id: ocaml-coverage-and-shields
+        name: Enforce 100% OCaml Bisect test coverage and README shields
+        entry: make coverage shields
+        language: system
+        pass_filenames: false
+        always_run: true

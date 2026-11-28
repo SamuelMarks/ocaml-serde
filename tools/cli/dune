@@ -1,0 +1,12 @@
+(executables
+ (names
+  check_doc_coverage_cli
+  check_coverage_cli
+  check_no_unsafe_cli
+  update_shields_cli)
+ (modules
+  check_doc_coverage_cli
+  check_coverage_cli
+  check_no_unsafe_cli
+  update_shields_cli)
+ (libraries ocaml_serde_tools))

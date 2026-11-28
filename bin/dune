@@ -1,0 +1,13 @@
+(library
+ (name ocaml_serde_cli)
+ (modules cli_args cli_runner)
+ (libraries ocaml-serde)
+ (instrumentation
+  (backend bisect_ppx_ng)))
+
+(executable
+ (name main)
+ (public_name ocaml-serde)
+ (package ocaml-serde)
+ (modules main)
+ (libraries ocaml_serde_cli))

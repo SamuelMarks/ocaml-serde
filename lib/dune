@@ -1,0 +1,34 @@
+(copy_files raw/raw_ffi.ml)
+
+(copy_files raw/raw_ffi.mli)
+
+(copy_files ../src/generated/ocaml_serde_c_stubs.c)
+
+(copy_files ../include/*.h)
+
+(rule
+ (targets c_library_flags.sexp)
+ (deps
+  ../build/lib/libocaml_serde_c.a
+  ../build/lib/libc_cdd.a
+  ../build/lib/libcfs.a
+  ../build/lib/libc89stringutils.a
+  ../build/lib/libc_str_span.a)
+ (action
+  (with-stdout-to
+   c_library_flags.sexp
+   (bash
+    "sys_libs=''; if [ \"$(uname -s)\" != 'Darwin' ]; then sys_libs=' -lpthread -lm'; fi; printf '(\"-L%s\" -locaml_serde_c -lc_cdd -lcfs -lc89stringutils -lc_str_span%s)\\n' \"$(cd %{project_root}/build/lib && pwd)\" \"$sys_libs\""))))
+
+(library
+ (name ocaml_serde)
+ (public_name ocaml-serde)
+ (foreign_stubs
+  (language c)
+  (names ocaml_serde_c_stubs)
+  (flags
+   (:standard -std=c11 -I.)))
+ (c_library_flags
+  (:include c_library_flags.sexp))
+ (instrumentation
+  (backend bisect_ppx_ng)))

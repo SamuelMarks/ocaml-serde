@@ -1,0 +1,97 @@
+(library
+ (name test_runner_lib)
+ (wrapped false)
+ (modules test_runner)
+ (instrumentation
+  (backend bisect_ppx_ng)))
+
+(test
+ (name test_quality_tools)
+ (modules test_quality_tools)
+ (deps
+  ../tools/check_doc_coverage.exe
+  ../tools/check_coverage.exe
+  ../tools/check_no_unsafe.exe
+  ../tools/update_shields.exe)
+ (libraries test_runner_lib ocaml_serde_tools unix))
+
+(test
+ (name test_error_span_numeric)
+ (modules test_error_span_numeric)
+ (libraries test_runner_lib ocaml-serde))
+
+(test
+ (name test_json_value_and_dom)
+ (modules test_json_value_and_dom)
+ (libraries test_runner_lib ocaml-serde unix))
+
+(test
+ (name test_pointer_jsonpath_patch_schema)
+ (modules test_pointer_jsonpath_patch_schema)
+ (libraries test_runner_lib ocaml-serde))
+
+(test
+ (name test_ndjson_and_push_parser)
+ (modules test_ndjson_and_push_parser)
+ (libraries test_runner_lib ocaml-serde))
+
+(test
+ (name test_case_rule_and_enum)
+ (modules test_case_rule_and_enum)
+ (libraries test_runner_lib ocaml-serde ctypes))
+
+(test
+ (name test_record_serde)
+ (modules test_record_serde)
+ (libraries test_runner_lib ocaml-serde))
+
+(test
+ (name test_class_serde)
+ (modules test_class_serde)
+ (libraries test_runner_lib ocaml-serde))
+
+(test
+ (name test_c_struct_reflect_serde)
+ (modules test_c_struct_reflect_serde)
+ (libraries test_runner_lib ocaml-serde ctypes))
+
+(test
+ (name test_cdd_ocaml_runtime_compat)
+ (modules test_cdd_ocaml_runtime_compat)
+ (libraries test_runner_lib ocaml-serde))
+
+(test
+ (name test_sql_scalar_and_scalar_array)
+ (modules test_sql_scalar_and_scalar_array)
+ (libraries test_runner_lib ocaml-serde))
+
+(test
+ (name test_sql_struct_class_record_and_arrays)
+ (modules test_sql_struct_class_record_and_arrays)
+ (libraries test_runner_lib ocaml-serde))
+
+(test
+ (name test_classes_oop)
+ (modules test_classes_oop)
+ (libraries test_runner_lib ocaml-serde))
+
+(test
+ (name test_effects)
+ (modules test_effects)
+ (libraries test_runner_lib ocaml-serde))
+
+(test
+ (name test_multicore_domains_and_gc)
+ (modules test_multicore_domains_and_gc)
+ (libraries test_runner_lib ocaml-serde))
+
+(test
+ (name test_ctypes_parity)
+ (modules test_ctypes_parity)
+ (libraries test_runner_lib ocaml-serde ocaml-serde-ctypes ctypes))
+
+(test
+ (name test_cli)
+ (modules test_cli)
+ (deps ../bin/main.exe)
+ (libraries test_runner_lib ocaml-serde ocaml_serde_cli unix))

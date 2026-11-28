@@ -1,0 +1,64 @@
+# Doxyfile.in — Strict 100% C89 Documentation Configuration for ocaml-serde
+
+PROJECT_NAME           = "ocaml-serde"
+PROJECT_NUMBER         = "0.1.0"
+PROJECT_BRIEF          = "Strongly-typed ISO C89 FFI facade & OCaml 5.5+ runtime stubs over cdd-c"
+OUTPUT_DIRECTORY       = @PROJECT_BINARY_DIR@/doxygen
+CREATE_SUBDIRS         = NO
+ALLOW_UNICODE_NAMES    = YES
+OUTPUT_LANGUAGE        = English
+
+# Input sources
+INPUT                  = @PROJECT_SOURCE_DIR@/include \
+                         @PROJECT_SOURCE_DIR@/src/c \
+                         @PROJECT_SOURCE_DIR@/src/generated
+INPUT_ENCODING         = UTF-8
+FILE_PATTERNS          = *.h *.c
+RECURSIVE              = YES
+INPUT_FILTER           = "python3 -c 'import re,sys; p=sys.argv[1]; b=chr(92); w=\"[\"+chr(9)+chr(10)+chr(13)+\" ]\"; s=open(p,encoding=\"utf-8\").read(); s=s.replace(\"@file ocaml_serde_c_native_stubs.c\",\"@file ocaml_serde_c_stubs.c\").replace(\"`` `` ``\",\"`backticks`\").replace(\")(\"+b+\".\"+b+\"d+)\",\") (\"+b+\".\"+b+\"d+)\"); pat=\"/[*][*](?:[^*]|[*](?!/))*[*]/(?=\"+w+\"*(?:OCAML_SERDE_EXPORT\"+w+\"+)?OCAML_SERDE_NO_DISCARD\"+w+\"+ocaml_serde_error_t\"+w+\"+ocaml_serde_)\"; s=re.sub(pat,\"\",s) if p.endswith(\".c\") and not p.endswith(\"_stubs.c\") else s; sys.stdout.write(s)'"
+
+# C89 extraction & strict 100% documentation enforcement
+OPTIMIZE_OUTPUT_FOR_C  = YES
+TYPEDEF_HIDES_STRUCT   = NO
+EXTRACT_ALL            = NO
+EXTRACT_PRIVATE        = YES
+EXTRACT_STATIC         = YES
+EXTRACT_LOCAL_CLASSES  = YES
+HIDE_UNDOC_MEMBERS     = NO
+HIDE_UNDOC_CLASSES     = NO
+JAVADOC_AUTOBRIEF      = YES
+MARKDOWN_SUPPORT       = YES
+AUTOLINK_SUPPORT       = YES
+
+# Custom tags used by cdd-c and ocaml-serde FFI annotations
+ALIASES                = "module=@par Module:" \
+                         "blocking=@note Releases the OCaml 5 runtime domain lock during execution."
+
+# Preprocessor configuration for standalone C89 stub verification
+ENABLE_PREPROCESSING   = YES
+MACRO_EXPANSION        = YES
+EXPAND_ONLY_PREDEF     = YES
+SEARCH_INCLUDES        = YES
+INCLUDE_PATH           = @PROJECT_SOURCE_DIR@/include \
+                         @PROJECT_SOURCE_DIR@/src/c
+PREDEFINED             = "OCAML_SERDE_NO_DISCARD=" \
+                         "OCAML_SERDE_EXPORT="
+
+# Zero-warning strict error gates
+QUIET                  = YES
+WARNINGS               = YES
+WARN_IF_UNDOCUMENTED   = YES
+WARN_IF_DOC_ERROR      = YES
+WARN_IF_INCOMPLETE_DOC = YES
+WARN_NO_PARAMDOC       = YES
+WARN_AS_ERROR          = YES
+WARN_FORMAT            = "$file:$line: $text"
+
+# Output formats
+GENERATE_HTML          = YES
+HTML_OUTPUT            = html
+GENERATE_LATEX         = NO
+GENERATE_MAN           = NO
+GENERATE_RTF           = NO
+GENERATE_XML           = NO
+HAVE_DOT               = NO

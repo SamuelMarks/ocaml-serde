@@ -1,0 +1,6 @@
+---
+Language: Cpp
+BasedOnStyle: LLVM
+ColumnLimit: 80
+SortIncludes: Never
+UseCRLF: false
